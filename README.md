@@ -108,3 +108,89 @@ python generar_chinalmerican.py
 Requiere `numpy` y `pandas`. La semilla está fija en el script, así que el
 resultado es idéntico cada vez. Si cambias la semilla o las fechas, la base
 cambia — y los notebooks que ya hayas repartido dejarán de coincidir.
+
+---
+
+# Capa bronze — `chinalmerican_bronze.db`
+
+La base de arriba es la capa **curada**: tipos correctos, sin nulos, sin
+duplicados. Así casi nunca llega el dato.
+
+`chinalmerican_bronze.db` es la misma información **antes** de ser limpiada, y
+es la que se usa en el **Módulo 4 (preparación de datos)**. Se genera con
+`generar_bronze.py`, que parte de la base curada y le devuelve la suciedad.
+Semilla fija: el resultado es idéntico cada vez.
+
+## Las tres tablas
+
+Todas las columnas son `TEXT`, como en cualquier export de Excel o de un
+historiador.
+
+### `produccion_turno_raw` — 2 922 filas
+
+| Columna | Cómo llega |
+|---|---|
+| `fecha` | `2024-01-05` y, en 231 filas, `05/01/2024` |
+| `turno` | `A`, `a`, `" A "`, `Turno A` — 12 variantes para 3 turnos |
+| `tratamiento_ton` | coma decimal **y** punto de miles: `"37.442,6"` |
+| `horas_operativas` | coma decimal, 42 vacías y 23 con `"N/A"` |
+| `potencia_molino_kw` | 94 con `" kW"` pegado, 41 con el centinela `-999` |
+| `p80_um` | limpio, con punto decimal — a propósito |
+| `observacion` | 94 % vacía, texto libre |
+| `origen_reporte` | constante |
+
+Las dos últimas están para practicar el `drop`. Y `p80_um` es una trampa: si se
+le aplica la misma receta que a `tratamiento_ton` (quitar los puntos), `165.1`
+se convierte en `1651`.
+
+### `ensayos_laboratorio_raw` — 2 801 filas
+
+| Columna | Cómo llega |
+|---|---|
+| `ley_cabeza_cu`, `ley_relave_cu` | coma decimal |
+| `ley_concentrado_cu` | coma decimal, 60 nulos reales |
+| `recuperacion_pct` | coma decimal, 158 con `" %"` pegado |
+
+Además:
+
+- **15 re-ensayos**: el mismo `(fecha, turno)` analizado dos veces, con otro
+  `id_muestra` y un valor ligeramente distinto. Un `merge` descuidado devuelve
+  2 937 filas en vez de 2 922, y `validate="one_to_one"` lanza `MergeError`.
+- **4 outliers de tipeo**: se comieron la coma, así que `87,16` quedó como
+  `8716`. Sobreviven a cualquier conversión de tipo — solo los caza una regla de
+  dominio (`0 < recuperación < 100`).
+
+### `mantenimiento_molino` — 170 filas
+
+`fecha`, `turno`, `tipo_parada` (Mecánica / Eléctrica / Operacional, escrita en
+tres estilos de mayúsculas), `duracion_h`, `responsable`.
+
+Solo existe la fila **cuando hubo parada**. Por eso el `NaN` del `LEFT JOIN`
+significa *"no hubo parada"*, no *"falta el dato"*: se rellena con
+`"Sin parada"` y `0`, no se imputa.
+
+## La trampa de las fechas
+
+En pandas 3.x, `pd.to_datetime(col, format="mixed", dayfirst=True)` interpreta
+`"2024-01-05"` como **1 de mayo**. Corrompe en silencio el 92 % de las filas. La
+forma segura es declarar los dos formatos:
+
+```python
+f = pd.to_datetime(col, format="%Y-%m-%d", errors="coerce")
+f = f.fillna(pd.to_datetime(col, format="%d/%m/%Y", errors="coerce"))
+```
+
+## Verificación
+
+Después de limpiarla, la bronze reproduce **exactamente** la base curada en
+todas las columnas numéricas. Los únicos huecos son los que se sembraron a
+propósito (65 horas, 41 potencias, 140 turnos sin ensayo válido).
+
+Con el dataset ya preparado, una regresión lineal da **R² test ≈ 0.75**, igual
+que con la base limpia: la suciedad no destruye la señal, solo hay que quitarla.
+
+## Regenerarla
+
+```bash
+python generar_bronze.py     # requiere chinalmerican.db en la misma carpeta
+```
