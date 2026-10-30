@@ -4,6 +4,17 @@ Base SQLite con datos sintéticos de una planta concentradora de cobre.
 Se usa en el **Lab 2** (consulta SQL) y en el **Lab 3** (cruce con el precio
 del cobre que viene de la API del BCRP) del Módulo 2.
 
+## Datasets en este repo
+
+Todos son **sintéticos** y se usan como material de práctica.
+
+| Dónde | Qué es |
+|---|---|
+| `chinalmerican.db` | Base SQLite curada de la planta concentradora (se describe abajo). |
+| `chinalmerican_bronze.db` | La misma base antes de limpiar, para el Módulo 4 (ver [Capa bronze](#capa-bronze--chinalmerican_bronzedb)). |
+| [`reto/`](reto/) | Proyecto integrador: CSV de varias áreas de la planta, memo, diccionario de datos y calificador. |
+| [`geomet_porfido/`](geomet_porfido/README.md) | Campaña de sondajes en un pórfido de cobre ficticio: 2 694 compósitos con logueo, química y alteración. Para practicar clasificación. |
+
 ## Archivos
 
 | Archivo | Qué es |
