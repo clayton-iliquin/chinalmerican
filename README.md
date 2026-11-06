@@ -6,7 +6,7 @@ del cobre que viene de la API del BCRP) del Módulo 2.
 
 ## Datasets en este repo
 
-Todos son **sintéticos** y se usan como material de práctica.
+Todos son **sintéticos**, salvo `rodamientos_ims/` (datos reales de un ensayo de laboratorio), y se usan como material de práctica.
 
 | Dónde | Qué es |
 |---|---|
@@ -14,6 +14,7 @@ Todos son **sintéticos** y se usan como material de práctica.
 | `chinalmerican_bronze.db` | La misma base antes de limpiar, para el Módulo 4 (ver [Capa bronze](#capa-bronze--chinalmerican_bronzedb)). |
 | [`reto/`](reto/) | Proyecto integrador: CSV de varias áreas de la planta, memo, diccionario de datos y calificador. |
 | [`geomet_porfido/`](geomet_porfido/README.md) | Campaña de sondajes en un pórfido de cobre ficticio: 2 694 compósitos con logueo, química y alteración. Para practicar clasificación. |
+| [`rodamientos_ims/`](rodamientos_ims/README.md) | Vibración real (RMS cada 10 min) de 4 rodamientos hasta la falla de uno, del *IMS Bearing Data Set* (NASA). Para practicar detección de anomalías. |
 
 ## Archivos
 
