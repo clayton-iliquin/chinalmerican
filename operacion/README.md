@@ -70,6 +70,8 @@ La API pública del BCRP entrega las cotizaciones diarias. No requiere registro.
 | `PD04703XD` | Zinc, Londres (cUS$/lb) |
 | `PD04704XD` | Oro, Londres (US$/oz troy) |
 
+Los códigos se separan con guion; cada código pedido es una serie.
+
 ```
-https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04704XD/json/2026-08-01/2026-08-31/esp
+https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04702XD-PD04703XD-PD04704XD/json/2026-08-01/2026-08-31/esp
 ```
