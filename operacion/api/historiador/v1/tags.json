@@ -1,0 +1,64 @@
+{
+ "Items": [
+  {
+   "Name": "CV001_WIT",
+   "Descriptor": "Pesómetro faja CV-001, alimentación a molienda",
+   "EngUnits": "t/h",
+   "Path": "Chinalmerican/Planta/Molienda/Faja CV-001",
+   "Zero": 0,
+   "Span": 6500,
+   "Step": "5 min",
+   "Links": {
+    "RecordedData": "https://raw.githubusercontent.com/clayton-iliquin/chinalmerican/main/operacion/api/historiador/v1/streams/CV001_WIT/recorded/2026-08-01.json"
+   }
+  },
+  {
+   "Name": "CV001_MIT",
+   "Descriptor": "Humedad del mineral en faja CV-001",
+   "EngUnits": "%",
+   "Path": "Chinalmerican/Planta/Molienda/Faja CV-001",
+   "Zero": 0,
+   "Span": 15,
+   "Step": "5 min",
+   "Links": {
+    "RecordedData": "https://raw.githubusercontent.com/clayton-iliquin/chinalmerican/main/operacion/api/historiador/v1/streams/CV001_MIT/recorded/2026-08-01.json"
+   }
+  },
+  {
+   "Name": "ML001_JI",
+   "Descriptor": "Potencia molino SAG",
+   "EngUnits": "kW",
+   "Path": "Chinalmerican/Planta/Molienda/Molino SAG ML-001",
+   "Zero": 0,
+   "Span": 16000,
+   "Step": "5 min",
+   "Links": {
+    "RecordedData": "https://raw.githubusercontent.com/clayton-iliquin/chinalmerican/main/operacion/api/historiador/v1/streams/ML001_JI/recorded/2026-08-01.json"
+   }
+  },
+  {
+   "Name": "CH001_JI",
+   "Descriptor": "Potencia chancadora primaria",
+   "EngUnits": "kW",
+   "Path": "Chinalmerican/Planta/Chancado/Chancadora CH-001",
+   "Zero": 0,
+   "Span": 750,
+   "Step": "5 min",
+   "Links": {
+    "RecordedData": "https://raw.githubusercontent.com/clayton-iliquin/chinalmerican/main/operacion/api/historiador/v1/streams/CH001_JI/recorded/2026-08-01.json"
+   }
+  },
+  {
+   "Name": "TV001_LIT",
+   "Descriptor": "Nivel tolva de descarga chancadora",
+   "EngUnits": "%",
+   "Path": "Chinalmerican/Planta/Chancado/Tolva TV-001",
+   "Zero": 0,
+   "Span": 100,
+   "Step": "5 min",
+   "Links": {
+    "RecordedData": "https://raw.githubusercontent.com/clayton-iliquin/chinalmerican/main/operacion/api/historiador/v1/streams/TV001_LIT/recorded/2026-08-01.json"
+   }
+  }
+ ]
+}

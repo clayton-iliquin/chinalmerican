@@ -1,6 +1,0 @@
-tag,descripcion,unidad,area,equipo,rango_min,rango_max,frecuencia
-CV001_WIT,Pesometro faja CV-001 alimentacion a molienda,t/h,Molienda,Faja CV-001,0,6500,5 min
-CV001_MIT,Humedad del mineral en faja CV-001,%,Molienda,Faja CV-001,0,15,5 min
-ML001_JI,Potencia molino SAG,kW,Molienda,Molino SAG ML-001,0,16000,5 min
-CH001_JI,Potencia chancadora primaria,kW,Chancado,Chancadora CH-001,0,750,5 min
-TV001_LIT,Nivel tolva de descarga chancadora,%,Chancado,Tolva TV-001,0,100,5 min
